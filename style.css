@@ -1,0 +1,66 @@
+/* style.css = WYGLĄD. Najprostsza zmiana: podmień kolory w :root poniżej. */
+:root {
+  --kolor-glowny: #a0442c;   /* przyciski, akcenty */
+  --tlo: #faf7f0;            /* tło strony */
+  --karta: #ffffff;          /* tło karty z formularzem */
+  --tekst: #29251f;          /* kolor tekstu */
+  --blad: #b3261e;           /* komunikat o błędzie */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--tlo);
+  color: var(--tekst);
+  font: 1.125rem/1.6 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.karta {
+  width: min(36rem, 100% - 2rem);
+  margin: 6vh 0 2rem;
+  padding: 2rem;
+  background: var(--karta);
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.08);
+}
+
+.nadtytul { margin: 0; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--kolor-glowny); }
+h1 { margin: 0.25rem 0 0.5rem; font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; }
+.opis { margin: 0 0 1.5rem; opacity: 0.8; }
+
+label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
+
+input, select, button, textarea { font: inherit; max-width: 100%; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid #d8d0c3;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+button {
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.6rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--kolor-glowny);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+
+:focus-visible { outline: 3px solid var(--kolor-glowny); outline-offset: 3px; }
+
+.wynik { margin: 1.5rem 0 0; font-size: 1.4rem; font-weight: 700; }
+.wynik:empty { display: none; }
+.wynik.blad { color: var(--blad); font-size: 1.1rem; }
+
+footer { margin: auto 0 1.5rem; font-size: 0.9rem; opacity: 0.7; text-align: center; padding: 0 1rem; }

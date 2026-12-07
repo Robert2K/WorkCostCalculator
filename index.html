@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkCostCalculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="karta">
+    <p class="nadtytul">Kalkulator kosztów pracy freelancera</p>
+    <h1>WorkCostCalculator</h1>
+    <p class="opis">Wylicz przybliżony koszt gotowego projektu dla klienta, żeby nie wyceniać pracy w ciemno.</p>
+
+    <form id="formularz" novalidate>
+      <label for="godziny">Liczba godzin pracy</label>
+      <input id="godziny" type="number" min="0" step="any" inputmode="decimal" value="8">
+
+      <label for="stawka-standardowa">Stawka za godzinę w trybie standardowym (PLN/h)</label>
+      <input id="stawka-standardowa" type="number" min="0" step="any" inputmode="decimal" value="100">
+
+      <label for="stawka-ekspresowa">Stawka za godzinę w trybie ekspresowym (PLN/h)</label>
+      <input id="stawka-ekspresowa" type="number" min="0" step="any" inputmode="decimal" value="150">
+
+      <button type="submit">Policz</button>
+    </form>
+
+    <p id="wynik" class="wynik" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer>Autor: wpisz swoje imię · Projekt z kursu „Praktyczne AI w IT”</footer>
+
+  <script src="logika.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
