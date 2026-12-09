@@ -269,8 +269,9 @@ function calculatePrices() {
     const standardValue = gross ? result.cenaStandardowaBrutto : result.cenaStandardowaNetto;
     const expressValue = gross ? result.cenaEkspresowaBrutto : result.cenaEkspresowaNetto;
 
-    standardLabel.textContent = 'CENA standardowa ' + mode + ':';
-    expressLabel.textContent = 'CENA ekspresowa ' + mode + ':';
+    const vatSuffix = gross ? ' +' + vatInput.value + '% VAT (TAX)' : '';
+    standardLabel.textContent = 'Cena standardowa ' + mode + vatSuffix + ':';
+    expressLabel.textContent = 'Cena ekspresowa ' + mode + vatSuffix + ':';
     standardPrice.textContent = formatPrice(standardValue);
     expressPrice.textContent = formatPrice(expressValue);
     standardVat.textContent = formatPrice(result.vatStandardowy);
@@ -279,8 +280,8 @@ function calculatePrices() {
     priceNote.hidden = false;
     calcError.hidden = true;
     calcError.textContent = '';
-    priceLive.textContent = 'Cena standardowa ' + mode + ': ' + formatPrice(standardValue)
-      + '. Cena ekspresowa ' + mode + ': ' + formatPrice(expressValue) + '.';
+    priceLive.textContent = 'Cena standardowa ' + mode + vatSuffix + ': ' + formatPrice(standardValue)
+      + '.\nCena ekspresowa ' + mode + vatSuffix + ': ' + formatPrice(expressValue) + '.';
   } catch (error) {
     if (!(error instanceof Error)) throw error;
     clearPrices();
