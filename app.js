@@ -18,7 +18,7 @@ formularz.addEventListener('submit', (zdarzenie) => {
     const ceny = obliczKoszty(godziny, stawkaStandardowa, stawkaEkspresowa);
     wynik.textContent =
       'Cena standardowa brutto +23% VAT (TAX): ' + formatujZl(ceny.cenaStandardowaBrutto) + 
-      '.' <br><br>Cena ekspresowa brutto +23% VAT (TAX): ' + formatujZl(ceny.cenaEkspresowaBrutto) + '.';
+      '.' Cena ekspresowa brutto +23% VAT (TAX): ' + formatujZl(ceny.cenaEkspresowaBrutto) + '.';
   } catch (blad) {
     wynik.textContent = blad.message;
     wynik.classList.add('blad');
