@@ -3,32 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorkCostCalculator</title>
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="WorkCostCalculator — kalkulator kosztów pracy z 10 skórkami, netto/brutto i VAT.">
+  <title>WorkCostCalculator — 10 skórek</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <main class="karta">
-    <p class="nadtytul">Kalkulator kosztów pracy freelancera</p>
-    <h1>WorkCostCalculator</h1>
-    <p class="opis">Wylicz przybliżony koszt gotowego projektu dla klienta, żeby nie wyceniać pracy w ciemno.</p>
+<body data-skin="orbital" data-category="movie-game" data-theme="dark" data-fx="on">
+  <div class="page-bg" aria-hidden="true">
+    <span class="page-grid"></span>
+    <span class="page-glow page-glow-a"></span>
+    <span class="page-glow page-glow-b"></span>
+    <span class="page-scan"></span>
+  </div>
 
-    <form id="formularz" novalidate>
-      <label for="godziny">Liczba godzin pracy</label>
-      <input id="godziny" type="number" min="0" step="any" inputmode="decimal" value="8">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-copy"><strong>WorkCostCalculator</strong><small>20 SKÓREK · v1.0</small></span>
+      </div>
 
-      <label for="stawka-standardowa">Stawka za godzinę w trybie standardowym (PLN/h)</label>
-      <input id="stawka-standardowa" type="number" min="0" step="any" inputmode="decimal" value="100">
+      <div class="skin-switcher">
+        <button id="prev-skin" class="icon-btn" type="button" aria-label="Poprzednia skórka">‹</button>
+        <div class="skin-current" aria-live="polite">
+          <span class="skin-current-dot" aria-hidden="true"></span>
+          <span class="skin-current-copy"><small>AKTYWNA SKÓRKA</small><span id="skin-current-name">Orbital Ring</span></span>
+          <span class="skin-current-depth" id="skin-current-depth">3D</span>
+        </div>
+        <button id="next-skin" class="icon-btn" type="button" aria-label="Następna skórka">›</button>
+      </div>
 
-      <label for="stawka-ekspresowa">Stawka za godzinę w trybie ekspresowym (PLN/h)</label>
-      <input id="stawka-ekspresowa" type="number" min="0" step="any" inputmode="decimal" value="150">
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="mode-btn" type="button" aria-pressed="true" aria-label="DARK — przełącz na tryb jasny"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">DARK</span></button>
+        <button id="fx-toggle" class="mode-btn" type="button" aria-pressed="true" aria-label="3D FX włączone — wyłącz efekt przechylania"><span aria-hidden="true">◇</span><span>3D FX</span></button>
+        <button id="drawer-toggle" class="mode-btn mode-btn-accent" type="button" aria-expanded="false" aria-controls="skin-drawer"><span aria-hidden="true">▦</span><span>SKÓRKI</span></button>
+      </div>
+    </header>
 
-      <button type="submit">Policz</button>
-    </form>
+    <section id="skin-drawer" class="skin-drawer" aria-labelledby="drawer-title" hidden>
+      <div class="drawer-head">
+        <div><p class="eyebrow" id="drawer-eyebrow">SKIN LOADER · 20 / 20</p><h2 id="drawer-title">Wybierz skórkę</h2></div>
+        <p class="drawer-hint">Kliknij kartę, żeby zmienić cały wygląd aplikacji. Wybór zapisuje się w tej przeglądarce.</p>
+        <button id="drawer-close" class="drawer-close" type="button">Zamknij <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="skin-categories" aria-label="Kategorie skórek">
+        <button class="skin-category mode-btn" type="button" data-category="all" aria-pressed="true">WSZYSTKIE</button>
+        <button class="skin-category mode-btn" type="button" data-category="movie-game" aria-pressed="false">MOVIE AND GAME</button>
+        <button class="skin-category mode-btn" type="button" data-category="world-wonders" aria-pressed="false">WORLD WONDERS</button>
+      </div>
+      <div class="skin-grid" id="skin-grid"></div>
+      <div class="drawer-foot">
+        <button id="random-skin" class="btn ghost" type="button">Losuj skórkę</button>
+        <span class="drawer-foot-note"><span class="led" aria-hidden="true"></span> 20 motywów · 3D FX · localStorage</span>
+      </div>
+    </section>
 
-    <p id="wynik" class="wynik" role="status" aria-live="polite"></p>
-  </main>
+    <main id="desktop">
+      <form id="formularz" class="desktop-grid" novalidate autocomplete="off" aria-labelledby="app-title">
+        <section class="winamp-window win-main" id="main-window" aria-labelledby="app-title">
+          <div class="titlebar">
+            <span class="tb-logo" aria-hidden="true">W</span>
+            <span class="tb-copy"><span class="tb-title">WorkCostCalculator v1.0</span><span class="tb-sub" id="tb-skin">ORBITAL RING</span></span>
+            <span class="tb-buttons" aria-hidden="true"><i class="tb-min"></i><i class="tb-max"></i><i class="tb-close"></i></span>
+          </div>
+          <div class="window-body main-body">
+            <div class="main-copy">
+              <p class="main-kicker">Kalkulator kosztów pracy</p>
+              <h1 id="app-title">WorkCostCalculator</h1>
+              <p class="main-subtitle">Szybko <span>•</span> Precyzyjnie <span>•</span> Netto / Brutto</p>
+              <span class="main-rule" aria-hidden="true"></span>
+              <p class="main-meta" id="main-meta"><span class="led" aria-hidden="true"></span><span id="main-meta-text">SKIN 01 · HALO STYLE · 3D</span></p>
+            </div>
+            <div class="main-art">
+              <img id="main-art-img" src="skins/movie and game/skin-01-orbital-ring.png" alt="Podgląd skórki Orbital Ring: kosmiczny motyw kalkulatora" width="678" height="164">
+              <span class="art-scan" aria-hidden="true"></span>
+              <span class="art-glow" aria-hidden="true"></span>
+              <span class="art-chip" id="art-chip">01 / 10</span>
+            </div>
+          </div>
+        </section>
+        <section class="winamp-window win-calc" id="calc-window" aria-labelledby="calc-title">
+          <div class="titlebar">
+            <span class="tb-logo" aria-hidden="true">W</span>
+            <span class="tb-copy"><span class="tb-title" id="calc-title">Kalkulator pracy</span></span>
+            <span class="tb-buttons" aria-hidden="true"><i class="tb-min"></i><i class="tb-max"></i><i class="tb-close"></i></span>
+          </div>
+          <div class="window-body calc-body">
+            <div class="calc-row" id="row-godziny">
+              <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span>
+              <label for="godziny">Liczba godzin pracy:</label>
+              <span class="row-field"><input id="godziny" name="godziny" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="40" aria-describedby="hint-godziny"><span class="unit">h</span></span>
+            </div>
+            <div class="calc-row" id="row-standardowa">
+              <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.4"/><path d="M7 10h.01M17 14h.01"/></svg></span>
+              <label for="stawka-standardowa">Stawka standardowa:</label>
+              <span class="row-field"><input id="stawka-standardowa" name="stawka-standardowa" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="150" aria-describedby="hint-standardowa"><span class="unit">PLN</span></span>
+            </div>
+            <div class="calc-row" id="row-ekspresowa">
+              <span class="row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 5 14h5l-1 8 9-13h-5l1-7Z"/></svg></span>
+              <label for="stawka-ekspresowa">Stawka ekspresowa:</label>
+              <span class="row-field"><input id="stawka-ekspresowa" name="stawka-ekspresowa" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="225" aria-describedby="hint-ekspresowa"><span class="unit">PLN</span></span>
+            </div>
+            <p class="sr-only" id="hint-godziny">Wpisz liczbę godzin większą od 0 i nie większą niż 1 000 000.</p>
+            <p class="sr-only" id="hint-standardowa">Wpisz stawkę standardową większą od 0 i nie większą niż 1 000 000 PLN za godzinę.</p>
+            <p class="sr-only" id="hint-ekspresowa">Wpisz stawkę ekspresową większą od 0 i nie większą niż 1 000 000 PLN za godzinę.</p>
+            <p class="calc-error" id="calc-error" role="alert" hidden></p>
+            <div class="calc-foot"><span class="led" aria-hidden="true"></span><span>LIVE · VAT ustawisz w oknie Final Price</span></div>
+          </div>
+        </section>
+        <section class="winamp-window win-price" id="price-window" aria-labelledby="price-title">
+          <div class="titlebar">
+            <span class="tb-logo" aria-hidden="true">W</span>
+            <span class="tb-copy"><span class="tb-title" id="price-title">Final Price (netto / brutto)</span></span>
+            <span class="tb-buttons" aria-hidden="true"><i class="tb-min"></i><i class="tb-max"></i><i class="tb-close"></i></span>
+          </div>
+          <div class="window-body price-body">
+            <div class="price-top">
+              <div class="vat-control" id="vat-control">
+                <span class="row-icon row-icon-small" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg></span>
+                <label for="stawka-vat">VAT:</label>
+                <span class="vat-field"><input id="stawka-vat" name="stawka-vat" type="number" min="0" max="100" step="any" inputmode="decimal" value="23" aria-describedby="hint-vat"><span class="unit">%</span></span>
+              </div>
+              <fieldset class="segmented">
+                <legend class="sr-only">Wybierz, czy pokazać cenę netto czy brutto</legend>
+                <label><input type="radio" name="tryb-ceny" value="netto"><span>Netto</span></label>
+                <label><input type="radio" name="tryb-ceny" value="brutto" checked><span>Brutto</span></label>
+              </fieldset>
+            </div>
+            <p class="sr-only" id="hint-vat">Wpisz stawkę VAT od 0 do 100 procent. Domyślnie 23 procent.</p>
 
-  <footer>Autor: wpisz swoje imię · Projekt z kursu „Praktyczne AI w IT”</footer>
+            <button class="btn-calc" id="policz" type="submit">
+              <svg class="coin-icon" viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="21" rx="9" ry="3.2" fill="#8a5a08"/><ellipse cx="14" cy="18.5" rx="9" ry="3.2" fill="#ffd166" stroke="#8a5a08" stroke-width="1"/><ellipse cx="14" cy="14.5" rx="9" ry="3.2" fill="#fff1b8" stroke="#8a5a08" stroke-width="1"/><ellipse cx="14" cy="10.5" rx="9" ry="3.2" fill="#ffd166" stroke="#8a5a08" stroke-width="1"/><path d="M10 10.5h8M14 8.5v4" stroke="#8a5a08" stroke-width="1.2" stroke-linecap="round"/></svg>
+              <span>POLICZ</span>
+            </button>
+
+            <div class="price-results" hidden>
+              <div class="price-result">
+                <span class="price-label" id="std-label">CENA standardowa brutto:</span>
+                <output class="price-value" id="std-price" for="godziny stawka-standardowa stawka-vat"></output>
+              </div>
+              <div class="price-result">
+                <span class="price-label" id="exp-label">CENA ekspresowa brutto:</span>
+                <output class="price-value" id="exp-price" for="godziny stawka-ekspresowa stawka-vat"></output>
+              </div>
+            </div>
+
+            <p class="price-note" id="price-note" hidden>VAT standardowy: <strong id="std-vat"></strong> · VAT ekspresowy: <strong id="exp-vat"></strong></p>
+            <p class="sr-only" id="price-live" aria-live="polite"></p>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <footer class="app-footer">
+      <span>WorkCostCalculator v1.0 · 10 skórek</span>
+      <span>Projekt z kursu „Praktyczne AI w IT” · 2026</span>
+    </footer>
+  </div>
 
   <script src="logika.js"></script>
   <script src="app.js"></script>
