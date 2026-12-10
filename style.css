@@ -613,7 +613,7 @@ body[data-fx="on"] .winamp-window:hover { border-color: var(--accent); }
 .win-price .btn-calc { min-height: 43.75px; gap: 8.75px; padding: 6.25px 15px; font-size: 1.15rem; }
 .win-price .coin-icon { width: 23.75px; height: 23.75px; }
 .win-price .price-label { font-size: .625rem; }
-.win-price .price-value { font-size: .85rem; }
+.win-price .price-value { font-size: 1rem; }
 .win-price .price-note { font-size: .5625rem; }
 
 @media (max-width: 720px) {
@@ -628,8 +628,8 @@ body[data-fx="on"] .winamp-window:hover { border-color: var(--accent); }
   .win-main .main-subtitle { font-size: .6rem; }
   .win-main .main-meta { font-size: .5rem; }
   .win-calc .calc-foot { font-size: .5375rem; }
-  .win-price .price-label { font-size: .575rem; }
-  .win-price .price-value { font-size: .775rem; }
+  .win-price .price-label { font-size: .65rem; }
+  .win-price .price-value { font-size: .92rem; }
   .win-price .price-note { font-size: .5375rem; }
   body[data-fx="on"] .winamp-window { transform: none !important; }
 }
