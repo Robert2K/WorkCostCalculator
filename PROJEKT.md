@@ -63,7 +63,7 @@ Aplikacja przyspiesza obliczenie ceny dla klienta.
 - [x] Tryb ciemny i jasny.
 - [x] Efekt przechylania 3D i animacje.
 - [x] Zapamiętywanie skórki, motywu i efektu w `localStorage`.
-- [x] Walidacja i przeliczanie wyniku na żywo.
+- [x] Walidacja pól na żywo; wyniki wyświetlane po kliknięciu „POLICZ”.
 
 ## 8. Czego świadomie NIE robię (na razie)
 - Nie dodaję backendu, logowania ani bazy danych — aplikacja ma działać jako statyczna strona.

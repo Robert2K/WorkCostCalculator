@@ -97,6 +97,7 @@ function applySkin(id, options = {}) {
     body.classList.add('skin-swap');
     window.setTimeout(() => body.classList.remove('skin-swap'), 520);
   }
+  resetCalculation();
 }
 function applyTheme(theme, options = {}) {
   const next = theme === 'light' ? 'light' : 'dark';
