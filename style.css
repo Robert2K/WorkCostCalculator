@@ -616,7 +616,7 @@ body[data-fx="on"] .winamp-window:hover { border-color: var(--accent); }
 .win-price .btn-calc { min-height: 43.75px; gap: 8.75px; padding: 6.25px 15px; font-size: 1.15rem; }
 .win-price .coin-icon { width: 23.75px; height: 23.75px; }
 .win-price .price-label { font-size: .625rem; }
-.win-price .price-value { font-size: 1rem; }
+.win-price .price-value { font-size: 1rem; font-weight: 900; }
 .win-price .price-note { font-size: .5625rem; }
 
 @media (max-width: 720px) {
