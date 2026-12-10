@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raport testów — WorkCostCalculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+      color: #17242a;
+      background: #edf2f5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; }
+    main { width: min(920px, 100%); margin: 0 auto; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2rem); }
+    .subtitle { margin: 4px 0 20px; color: #52636b; }
+    .summary { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .count { padding: 12px 16px; border: 1px solid #c8d3d9; border-radius: 8px; background: #fff; }
+    .count strong { display: block; font-size: 1.4rem; }
+    .count.pass strong { color: #167447; }
+    .count.fail strong { color: #b42318; }
+    h2 { margin: 24px 0 10px; font-size: 1.2rem; }
+    .test-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+    .test { padding: 14px; border: 1px solid #d1dce1; border-left: 5px solid #b42318; border-radius: 6px; background: #fff; }
+    .test.pass { border-left-color: #16804a; }
+    .test h3 { margin: 0 0 8px; font-size: 1rem; }
+    .status { margin-right: 6px; font-weight: 800; }
+    .pass .status { color: #167447; }
+    .fail .status { color: #b42318; }
+    .test p { margin: 4px 0 0; }
+    code { padding: 1px 4px; border-radius: 3px; background: #f0f3f5; overflow-wrap: anywhere; }
+    .cause { margin-top: 20px; padding: 14px; border: 1px solid #e6c46a; border-radius: 6px; background: #fff8df; }
+    footer { margin-top: 20px; color: #52636b; font-size: .9rem; }
+    @media (max-width: 480px) {
+      body { padding: 16px 10px; }
+      .count { flex: 1; min-width: 95px; padding: 10px; }
+      .test { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Raport testów WorkCostCalculator</h1>
+    <p class="subtitle">Wynik ostatniego uruchomienia <code>npm test</code> · 9 grudnia 2026, 00:20</p>
+
+    <section class="summary" aria-label="Podsumowanie testów">
+      <div class="count pass"><strong>12</strong>zaliczone</div>
+      <div class="count"><strong>0</strong>niezaliczone</div>
+    </section>
+
+    <h2>Wszystkie testy</h2>
+    <ul class="test-list">
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>Przykład A: 8 godzin po 100 PLN/h to 984 PLN standardowo brutto</h3>
+        <p>Wynik: <strong>984 PLN brutto</strong>.</p>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>Przykład B: 8 godzin po 150 PLN/h to 1476 PLN ekspresowo brutto</h3>
+        <p>Wynik: <strong>1476 PLN brutto</strong>.</p>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>Przykład A pokazuje też netto i VAT standardowo</h3>
+        <p>Wynik: <strong>800 PLN netto</strong> i <strong>184 PLN VAT</strong>.</p>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>Przykład B pokazuje też netto i VAT ekspresowo</h3>
+        <p>Wynik: <strong>1200 PLN netto</strong> i <strong>276 PLN VAT</strong>.</p>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>0% VAT dla przykładu A i B daje cenę brutto równą cenie netto</h3>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>Stawka VAT może wynosić 100%, ale nie może wyjść poza zakres 0–100%</h3>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>0 godzin daje czytelny komunikat zamiast wyniku</h3>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>Zbyt duża liczba godzin daje czytelny komunikat</h3>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>Zbyt duża stawka daje czytelny komunikat</h3>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>5 minut pracy daje 10,25 PLN standardowo i 15,38 PLN ekspresowo brutto</h3>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>5 minut zapisane jako ułamek dziesiętny też daje 15,38 PLN brutto</h3>
+      </li>
+      <li class="test pass">
+        <h3><span class="status">ZALICZONY</span>5 minut pracy: netto i VAT też są zaokrąglone do groszy</h3>
+        <p>Wynik: standardowo <strong>8,33 PLN netto</strong> i <strong>1,92 PLN VAT</strong>; ekspresowo <strong>12,50 PLN netto</strong> i <strong>2,88 PLN VAT</strong>.</p>
+      </li>
+    </ul>
+
+    <aside class="cause">
+      <strong>Poprawka:</strong> domyślna stawka VAT w <code>logika.js</code> wynosi teraz 23%, zgodnie z <code>PROJEKT.md</code>.
+    </aside>
+    <footer>To zapis wyniku konkretnego uruchomienia <code>npm test</code> — nie odświeża się automatycznie.</footer>
+  </main>
+</body>
+</html>
