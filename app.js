@@ -1,10 +1,7 @@
 // app.js — łączy skórki, motyw, VAT i obliczenia z logika.js.
 const SKINS = [
   { id: 'orbital', category: 'movie-game', file: 'skins/movie and game/skin-01-orbital-ring.png', name: 'Orbital Ring', style: 'SciFi', depth: '3D', index: '01', alt: 'Podgląd skórki Orbital Ring: kosmiczny motyw kalkulatora' },
-<<<<<<< HEAD
   { id: 'ai-in-it', category: 'standard-skin', file: 'skins/standard skins/skin-01-ai-in-it.png', name: 'AI/in/IT', style: 'AI-in-IT', depth: 'Standard', index: '01', alt: 'Podgląd standardowej skórki AI/in/IT' },
-=======
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   { id: 'cybermind', category: 'movie-game', file: 'skins/movie and game/skin-02-cyber-mind.png', name: 'Cyber Mind', style: 'Męska głowa', depth: '3D', index: '02', alt: 'Podgląd skórki Cyber Mind: złoto-niebieski motyw' },
   { id: 'selene', category: 'movie-game', file: 'skins/movie and game/skin-03-bio-selene.png', name: 'Bio Selene', style: 'Żeńska głowa', depth: '2.5D', index: '03', alt: 'Podgląd skórki Bio Selene: zielony motyw' },
   { id: 'egypt', category: 'movie-game', file: 'skins/movie and game/skin-04-egypt-horus-cleopatra.png', name: 'Egypt', style: 'Horus i Kleopatra', depth: '2.5D', index: '04', alt: 'Podgląd skórki Egypt: motyw starożytnego Egiptu' },
@@ -170,7 +167,6 @@ function stepSkin(direction) {
 }
 function randomizeSkin() {
   const current = body.dataset.skin;
-<<<<<<< HEAD
   const availableSkins = categorySkins();
   const options = availableSkins.filter((skin) => skin.id !== current);
   const candidates = options.length ? options : availableSkins;
@@ -178,13 +174,6 @@ function randomizeSkin() {
 }
 function setSkinCategory(category) {
   activeCategory = ['movie-game', 'world-wonders', 'standard-skin'].includes(category) ? category : 'all';
-=======
-  const options = categorySkins().filter((skin) => skin.id !== current);
-  applySkin(options[Math.floor(Math.random() * options.length)].id);
-}
-function setSkinCategory(category) {
-  activeCategory = category === 'movie-game' || category === 'world-wonders' ? category : 'all';
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   $$('.skin-card').forEach((card) => {
     card.hidden = activeCategory !== 'all' && card.dataset.category !== activeCategory;
   });
@@ -193,7 +182,6 @@ function setSkinCategory(category) {
     button.setAttribute('aria-pressed', String(active));
   });
   const eyebrow = $('.skin-categories') ? $('#drawer-eyebrow') : null;
-<<<<<<< HEAD
   if (eyebrow) {
     const categoryNames = {
       all: 'SKIN LOADER',
@@ -204,13 +192,6 @@ function setSkinCategory(category) {
     const count = categorySkins().length;
     eyebrow.textContent = categoryNames[activeCategory] + ' · ' + count + ' / ' + count;
   }
-=======
-  if (eyebrow) eyebrow.textContent = activeCategory === 'world-wonders'
-    ? 'WORLD WONDERS · 10 / 10'
-    : activeCategory === 'movie-game'
-      ? 'MOVIE AND GAME · 10 / 10'
-      : 'SKIN LOADER · 20 / 20';
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
 }
 function initTilt() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) return;

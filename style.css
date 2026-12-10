@@ -30,14 +30,9 @@ img { display: block; max-width: 100%; }
   --standard-success: #9de8c2;
 }
 
-<<<<<<< HEAD
 /* Palety skórek. Każda ustawia kolory, a motyw jasny/ciemny dopina resztę. */
 body[data-skin="orbital"],
 body[data-skin="ai-in-it"] {
-=======
-/* Palety 10 skórek. Każda ustawia kolory, a motyw jasny/ciemny dopina resztę. */
-body[data-skin="orbital"] {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   --bg: #020a12; --bg-2: #05222e; --panel: #061420; --panel-2: #0a2230; --panel-3: #030d15; --field: #01070c;
   --line: #185566; --line-hi: #6fe9ff; --frame: #28c7e6; --frame-2: #ff9f1a;
   --accent: #28c7e6; --accent-2: #ff9f1a; --accent-3: #ffd166; --ink: #e8ffff; --ink-soft: #9bd8e6;
@@ -239,12 +234,8 @@ body[data-theme="dark"] {
 }
 
 /* Domyslna skorka standardowa: granat jak w grafice AI-in-IT, z jasnym cyjanem i zoltym przyciskiem. */
-<<<<<<< HEAD
 body[data-skin="orbital"][data-theme="dark"],
 body[data-skin="ai-in-it"][data-theme="dark"] {
-=======
-body[data-skin="orbital"][data-theme="dark"] {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   --bg: var(--standard-bg);
   --bg-2: var(--standard-bg-2);
   --panel: var(--standard-panel);
@@ -277,12 +268,8 @@ body[data-skin="orbital"][data-theme="dark"] {
   --shadow: 0 18px 50px rgba(0,20,40,.58);
 }
 
-<<<<<<< HEAD
 body[data-skin="orbital"][data-theme="light"],
 body[data-skin="ai-in-it"][data-theme="light"] {
-=======
-body[data-skin="orbital"][data-theme="light"] {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   --bg: #eef7ff;
   --bg-2: #dbeeff;
   --panel: #f7fbff;
@@ -629,11 +616,7 @@ body[data-fx="on"] .winamp-window:hover { border-color: var(--accent); }
 .win-price .btn-calc { min-height: 43.75px; gap: 8.75px; padding: 6.25px 15px; font-size: 1.15rem; }
 .win-price .coin-icon { width: 23.75px; height: 23.75px; }
 .win-price .price-label { font-size: .625rem; }
-<<<<<<< HEAD
 .win-price .price-value { font-size: 1rem; }
-=======
-.win-price .price-value { font-size: .85rem; }
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
 .win-price .price-note { font-size: .5625rem; }
 
 @media (max-width: 720px) {
@@ -648,13 +631,8 @@ body[data-fx="on"] .winamp-window:hover { border-color: var(--accent); }
   .win-main .main-subtitle { font-size: .6rem; }
   .win-main .main-meta { font-size: .5rem; }
   .win-calc .calc-foot { font-size: .5375rem; }
-<<<<<<< HEAD
   .win-price .price-label { font-size: .65rem; }
   .win-price .price-value { font-size: .92rem; }
-=======
-  .win-price .price-label { font-size: .575rem; }
-  .win-price .price-value { font-size: .775rem; }
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   .win-price .price-note { font-size: .5375rem; }
   body[data-fx="on"] .winamp-window { transform: none !important; }
 }
@@ -662,37 +640,25 @@ body[data-fx="on"] .winamp-window:hover { border-color: var(--accent); }
 /* Dodatkowa czytelnosc standardowej aplikacji na telefonie 375 px i podczas fokusu klawiatury. */
 body[data-skin="orbital"] .calc-row label,
 body[data-skin="orbital"] .vat-control,
-<<<<<<< HEAD
 body[data-skin="orbital"] .price-label,
 body[data-skin="ai-in-it"] .calc-row label,
 body[data-skin="ai-in-it"] .vat-control,
 body[data-skin="ai-in-it"] .price-label {
-=======
-body[data-skin="orbital"] .price-label {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   color: var(--ink);
 }
 
 body[data-skin="orbital"] .row-field,
 body[data-skin="orbital"] .vat-field,
-<<<<<<< HEAD
 body[data-skin="orbital"] .segmented,
 body[data-skin="ai-in-it"] .row-field,
 body[data-skin="ai-in-it"] .vat-field,
 body[data-skin="ai-in-it"] .segmented {
-=======
-body[data-skin="orbital"] .segmented {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   border-width: 1.5px;
   border-radius: 5px;
 }
 
-<<<<<<< HEAD
 body[data-skin="orbital"] .btn-calc,
 body[data-skin="ai-in-it"] .btn-calc {
-=======
-body[data-skin="orbital"] .btn-calc {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   min-height: 52px;
   border: 2px solid #b9edff;
   border-radius: 6px;
@@ -704,12 +670,8 @@ body[data-skin="orbital"] .btn-calc {
   box-shadow: 0 0 22px var(--glow), inset 0 2px 0 rgba(255,255,255,.75), inset 0 -3px 0 rgba(122,78,0,.24);
 }
 
-<<<<<<< HEAD
 body[data-skin="orbital"] .price-value,
 body[data-skin="ai-in-it"] .price-value {
-=======
-body[data-skin="orbital"] .price-value {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   min-height: 40px;
   display: flex;
   align-items: center;
@@ -724,74 +686,49 @@ body[data-skin="orbital"] .price-value {
 }
 
 body[data-skin="orbital"] .row-field input,
-<<<<<<< HEAD
 body[data-skin="orbital"] .vat-field input,
 body[data-skin="ai-in-it"] .row-field input,
 body[data-skin="ai-in-it"] .vat-field input {
-=======
-body[data-skin="orbital"] .vat-field input {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   font-weight: 900;
 }
 
 body[data-skin="orbital"] .row-field input:focus-visible,
-<<<<<<< HEAD
 body[data-skin="orbital"] .vat-field input:focus-visible,
 body[data-skin="ai-in-it"] .row-field input:focus-visible,
 body[data-skin="ai-in-it"] .vat-field input:focus-visible {
-=======
-body[data-skin="orbital"] .vat-field input:focus-visible {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 @media (max-width: 430px) {
-<<<<<<< HEAD
   body[data-skin="orbital"] .winamp-window,
   body[data-skin="ai-in-it"] .winamp-window {
-=======
-  body[data-skin="orbital"] .winamp-window {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
     border-radius: 8px;
   }
 
   body[data-skin="orbital"] .calc-row label,
   body[data-skin="orbital"] .vat-control,
-<<<<<<< HEAD
   body[data-skin="orbital"] .price-label,
   body[data-skin="ai-in-it"] .calc-row label,
   body[data-skin="ai-in-it"] .vat-control,
   body[data-skin="ai-in-it"] .price-label {
-=======
-  body[data-skin="orbital"] .price-label {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
     font-size: .65rem;
   }
 
   body[data-skin="orbital"] .row-field input,
-<<<<<<< HEAD
   body[data-skin="orbital"] .vat-field input,
   body[data-skin="ai-in-it"] .row-field input,
   body[data-skin="ai-in-it"] .vat-field input {
-=======
-  body[data-skin="orbital"] .vat-field input {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
     min-height: 44px;
     font-size: 1rem;
   }
 
-<<<<<<< HEAD
   body[data-skin="orbital"] .segmented label,
   body[data-skin="ai-in-it"] .segmented label {
-=======
-  body[data-skin="orbital"] .segmented label {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
     min-height: 36px;
     font-size: .58rem;
   }
 
-<<<<<<< HEAD
   body[data-skin="orbital"] .price-result,
   body[data-skin="ai-in-it"] .price-result {
     grid-template-columns: minmax(0, 1fr) minmax(128px, auto);
@@ -799,13 +736,6 @@ body[data-skin="orbital"] .vat-field input:focus-visible {
 
   body[data-skin="orbital"] .price-value,
   body[data-skin="ai-in-it"] .price-value {
-=======
-  body[data-skin="orbital"] .price-result {
-    grid-template-columns: minmax(0, 1fr) minmax(128px, auto);
-  }
-
-  body[data-skin="orbital"] .price-value {
->>>>>>> e9b14671729fadf38be1f67adf4a36841dc7aa99
     min-width: 128px;
     font-size: .92rem;
   }
